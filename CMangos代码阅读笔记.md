@@ -132,24 +132,31 @@
     ```
 
   2. 然后把这个类注册到怪物AI模板集中
-    ```c++
-    void AddSC_boss_anubrekhan()
-    {
-        Script* pNewScript;
-
-        pNewScript = new Script;
-        pNewScript->Name = "boss_anubrekhan";
-        pNewScript->GetAI = &GetAI_boss_anubrekhan;
-        pNewScript->RegisterSelf();
-    }
-    ```
+		```c++
+		void AddSC_boss_anubrekhan()
+		{
+		    Script* pNewScript;
+		
+		    pNewScript = new Script;
+		    pNewScript->Name = "boss_anubrekhan";
+		    pNewScript->GetAI = &GetAI_boss_anubrekhan;
+		    pNewScript->RegisterSelf();
+		}
+		```
 
   3. 然后在数据表 `creature_template` 中设置怪物对应的AI模板名称 `boss_anubrekhan`
-  ```sql  
-  UPDATE creature_template SET ScriptName='boss_anubrekhan' WHERE entry=15956;  
-  ```
+	  ```sql  
+	  UPDATE creature_template SET ScriptName='boss_anubrekhan' WHERE entry=15956;  
+	  ```
+
   4. 这样在运行时就可以根据 `boss_anubrekhan` 模板来创建 AI 实例,以控制 AI 的行为
   
 * AI 中可以在地图(Map)中存储或读取一些自定义的数据项,比如 `还没看懂呢`
 
-* 
+* `void MapManager::LoadTransports()` 加载传送点,如幽暗城到奥格瑞玛的飞艇.
+
+* `Object` 类是所有对象(如 `玩家`, `传送点`等)的基类,它封装了一些基本信息,如 `IsInWorld()` (是否在世界中), `GetObjectGuid()` (对象的唯一标识), 同步机制等.
+
+* `WorldObject` 从 `Object` 派生,定义一些与世界中对象相关的属性,如 位置,朝向相关的属性,并且开始有与 `map` 相关的信息
+
+* 搞懂 `GUID` 是如何生成的? 每个地图中的怪? GUID 中包含 `地图ID` 部分,以简化生成不同地图中唯一怪物GUID的问题.
